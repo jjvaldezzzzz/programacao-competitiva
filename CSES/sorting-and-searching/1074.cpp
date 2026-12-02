@@ -26,7 +26,7 @@ int main(){
 
     sort(all(v));
     ll res = 0;
-    ll x = v[n/2];
+    ll x = v[(n-1)/2];
 
     for (int i = 0 ; i < n ; i++) res += abs(v[i] - x);
 
