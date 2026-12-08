@@ -27,25 +27,57 @@ const int MOD = 1000000007;
 const ll LINF = 0x3f3f3f3f3f3f3f3fLL;
 const double EPS = 1e-9;
 
+const int MAX = 510;
+
+int n;
+vector grid(MAX,vi(MAX));
+vector dist(MAX,vi(MAX,-1));
+
+vii mov = {{1,0}, {-1,0}, {0,1}, {0,-1}};
+
+bool val(ii u){
+    return (u.s >= 0 && u.s < n && u.f >= 0 && u.f < n && dist[u.f][u.s] == -1);
+}
+
+int bfs(ii pri){
+
+    queue<ii> q;
+    q.push(pri);
+    dist[pri.f][pri.s] = 1;
+
+    while(!q.empty()){
+        ii atual = q.front();
+        q.pop();
+        for(auto p : mov){
+            p.f += atual.f, p.s += atual.s;
+            if(val(p)){
+                if(((p.f + p.s) % 2 == 0)? grid[atual.f][atual.s] < grid[p.f][p.s] : grid[atual.f][atual.s] > grid[p.f][p.s]){
+                    q.push(p);
+                    dist[p.f][p.s] = dist[atual.f][atual.s] + 1;
+                }
+            }
+        }
+    }
+
+    return dist[n-1][n-1];
+}
 
 int main(){
 
     ios::sync_with_stdio(false); cin.tie(nullptr);
-    double a, b;
-    cin >> a >> b;
-    double soma = 0.0;
-    int cont = 1;
-    while (a>0.11) {
-        soma += a;
-        if (soma >= b) {
-            cout << cont << endl;
-            return 0;
+
+
+    cin >> n;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            cin >> grid[i][j];
         }
-        a/=2;
-        cont++;
     }
-    cout << "-1\n";
+
+    int res = bfs({0,0});
+
+    cout << res << "\n";
 
     return 0;
 }
-
