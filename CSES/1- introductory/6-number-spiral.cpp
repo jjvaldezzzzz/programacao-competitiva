@@ -7,6 +7,7 @@ using namespace std;
 #define fi first
 #define se second
 #define all(x) x.begin(), x.end()
+#define dbg(a) cout << #a << " = " << a << "\n"
 typedef long long ll;
 typedef unsigned long long ull;
 typedef long double ld;
@@ -16,8 +17,7 @@ typedef pair< int , int > ii;
 // (int) 'a' = 97, (int) 'A' = 45
 
 int main(){
-    ios_base::sync_with_stdio(false);
-    cin.tie(nullptr);
+    //ios_base::sync_with_stdio(false); cin.tie(nullptr);
 
     int t;
 
@@ -25,29 +25,22 @@ int main(){
     ull a = 1, b = 1;
     while (t--) {
 
-        //cin >> a >> b;
+        cin >> a >> b;
         ull maxi = max(a, b);
-        if (a % 2 == 0 && maxi == b) {
-            cout << maxi*maxi - a + 1;
+        ull mid = ((maxi*maxi) + (maxi-1) * (maxi-1)) / 2;
+        mid++;
+        if (maxi == a) { // ir pra esquerda
+            if (maxi%2 == 0) { //somar
+                cout << mid + a - b;
+            }
+            else cout << mid - a + b; // subtrair
         }
-        else if (a%2 == 0 && maxi == a) {
-            cout << maxi*maxi - b + 1;
+        else { //ir pra cima
+            if (maxi%2 == 0) cout << mid - (b - a); //subtrair
+            else cout << mid + b - a; //somar
         }
-        else if (a%2 == 1 && maxi == b) {
-            cout << (maxi-1)*(maxi-1) + a;
-        }
-        else {
-            cout << (maxi-1)*(maxi-1) + b;
-        }
+        cout << endl;
 
-        if (b<5) {
-            cout << " ";
-            b++;
-        }else {
-            cout << endl;
-            a++;
-            b = 1;
-        }
     }
 
     return 0;
