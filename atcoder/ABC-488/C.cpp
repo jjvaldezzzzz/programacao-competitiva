@@ -7,7 +7,7 @@ using namespace std;
 #define fi first
 #define se second
 #define all(x) x.begin(), x.end()
-#define dbg(a) //cout << #a << " = " << a << "\n"1
+#define dbg(a) //cout << #a << " = " << a << "\n"
 typedef long long ll;
 typedef unsigned long long ull;
 typedef long double ld;
